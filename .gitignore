@@ -1,0 +1,11 @@
+# Arduino build artifacts
+*.bin
+*.elf
+*.hex
+
+# Arduino cache / logs
+*.log
+
+# macOS junk
+.DS_Store
+
