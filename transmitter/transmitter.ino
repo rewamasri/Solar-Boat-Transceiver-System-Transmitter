@@ -5,8 +5,8 @@
 #include "RF24.h" 
 #include "nRF24L01.h" 
 
-#define CE_PIN 9 
-#define CSN_PIN 10 
+#define CE_PIN 7
+#define CSN_PIN 8
 #define INTERVAL_MS_TRANSMISSION 250 
 
 const byte address[6] = "00001"; 
@@ -26,9 +26,11 @@ void setup() {
   Display.begin();
   Touch.begin();
   Serial.begin(115200); 
+	SPI.begin();
 	radio.begin(); 
+	radio.printDetails();
 	//Append ACK packet from the receiving radio back to the transmitting radio 
-	radio.setAutoAck(false); //(true|false) 
+	radio.setAutoAck(true);
 	//Set the transmission datarate 
 	radio.setDataRate(RF24_250KBPS); //(RF24_250KBPS|RF24_1MBPS|RF24_2MBPS) 
 	//Greater level = more consumption = longer distance 
