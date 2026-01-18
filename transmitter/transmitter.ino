@@ -9,7 +9,6 @@
 #define CSN_PIN 10
 #define INTERVAL_MS_TRANSMISSION 250 
 
-extern SPIClass SPI5;
 const byte address[6] = "00001"; 
 
 RF24 radio(CE_PIN, CSN_PIN); 
@@ -27,8 +26,8 @@ void setup() {
   Display.begin();
   Touch.begin();
   Serial.begin(115200); 
-	SPI5.begin();
-	radio.begin(&SPI5); 
+	SPI.begin();
+	radio.begin(); 
 	radio.printDetails();
 	//Append ACK packet from the receiving radio back to the transmitting radio 
 	radio.setAutoAck(true);
