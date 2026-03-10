@@ -9,17 +9,18 @@
 #define CSN_PIN 10
 #define INTERVAL_MS_TRANSMISSION 250 
 
-const byte address[6] = "00001"; 
+const byte address[] = "00001"; 
 
 RF24 radio(CE_PIN, CSN_PIN); 
 Arduino_H7_Video Display(800, 480, GigaDisplayShield);
 Arduino_GigaDisplayTouch Touch;
 
-struct payload { 
-	 byte data1; 
-	 char data2; 
-}; 
-payload payload; 
+struct Payload {
+  byte data1;
+  char data2;
+};
+
+Payload payload; 
 
 /* ---------- Button callback ---------- */
 static void msg_btn_event_cb(lv_event_t * e)
@@ -30,6 +31,10 @@ static void msg_btn_event_cb(lv_event_t * e)
 
   // TODO later:
   // send msg over NRF24 here
+  payload.data1 = 1;
+  payload.data2 = 'A';
+
+  radio.write(&payload, sizeof(payload));
 }
 
 /* ---------- Helper to create green buttons ---------- */
@@ -143,10 +148,13 @@ void setup() {
 
   Serial.begin(115200); 
 	SPI.begin();
+  SPI.beginTransaction(SPISettings(10000000, MSBFIRST, SPI_MODE0));
 	radio.begin(); 
+  radio.setChannel(108);
 	radio.printDetails();
 	//Append ACK packet from the receiving radio back to the transmitting radio 
-	radio.setAutoAck(true);
+	radio.setAutoAck(false);
+  radio.setRetries(0,0);
 	//Set the transmission datarate 
 	radio.setDataRate(RF24_250KBPS); //(RF24_250KBPS|RF24_1MBPS|RF24_2MBPS) 
 	//Greater level = more consumption = longer distance 
@@ -162,6 +170,25 @@ void loop() {
   lv_timer_handler();
   delay(5);
 
+  lv_timer_handler();
+  delay(5);
+
+  payload.data1 = 123;
+  payload.data2 = 'A';
+
+  bool result = radio.write(&payload, sizeof(payload));
+
+  Serial.print("Sent packet -> ");
+  Serial.println(result);
+
+  if(result){
+    Serial.println("Transmission successful");
+  }
+  else{
+    Serial.println("Transmission attempted (no ACK)");
+  }
+
+  delay(1000);
   // for nRF24L01
   // payload.data1 = 123; 
 	// payload.data2 = 'x'; 
