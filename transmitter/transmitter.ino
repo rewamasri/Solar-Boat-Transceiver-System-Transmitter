@@ -1,12 +1,21 @@
-#include "Arduino_H7_Video.h"
-#include "Arduino_GigaDisplayTouch.h"
-#include "lvgl.h"
-#include "SPI.h"
-#include "RF24.h"
-#include "nRF24L01.h"
+#include "Arduino_H7_Video.h" // gui
+#include "Arduino_GigaDisplayTouch.h" //gui
+#include "lvgl.h" // gui
 
-#define CE_PIN 7
-#define CSN_PIN 10
+#include "SPI.h" //NRF antennas
+#include "RF24.h" //NRF antennas
+#include "nRF24L01.h" // NRF antennas
+
+#include <TinyGPSPlus.h> // gps
+
+#include <Wire.h> //sensor integration 
+
+#include <Adafruit_INA219.h>. //INA219 - DC module
+
+#include <BH1750.h> //BH1750 - lux sensor
+
+#define CE_PIN 7 //NRF
+#define CSN_PIN 10 //NRF
 #define HEARTBEAT_INTERVAL 200
 
 unsigned long lastSend = 0;
@@ -25,7 +34,6 @@ struct Payload {
 
 Payload payload;
 
-
 void sendMessage(byte code)
 {
   payload.data1 = code;
@@ -41,7 +49,6 @@ void sendMessage(byte code)
   }
 }
 
-
 /* ---------- Button callback ---------- */
 static void msg_btn_event_cb(lv_event_t * e)
 {
@@ -56,8 +63,7 @@ static void msg_btn_event_cb(lv_event_t * e)
   if(strcmp(msg,"LEAK IN THE BOAT")==0) sendMessage(4);
 }
 
-
-/* ---------- Helper to create green buttons ---------- */
+// GUI
 lv_obj_t* create_msg_button(lv_obj_t* parent, const char* text)
 {
   lv_obj_t* btn = lv_btn_create(parent);
@@ -75,8 +81,6 @@ lv_obj_t* create_msg_button(lv_obj_t* parent, const char* text)
   return btn;
 }
 
-
-/* ---------- UI setup ---------- */
 void setupUI()
 {
   lv_obj_t* screen = lv_scr_act();
@@ -92,7 +96,6 @@ void setupUI()
   lv_obj_set_layout(container, LV_LAYOUT_GRID);
   lv_obj_set_grid_dsc_array(container, col_dsc, row_dsc);
 
-  /* ---------- TITLE ---------- */
   lv_obj_t* title = lv_label_create(container);
   lv_label_set_text(title, "SOLAR BOAT TRANSCEIVER - TRANSMITTER");
 
@@ -107,7 +110,6 @@ void setupUI()
   lv_obj_set_style_text_letter_space(title, 4, 0);
   lv_obj_set_style_text_align(title, LV_TEXT_ALIGN_CENTER, 0);
 
-  /* ---------- LEFT PANEL ---------- */
   lv_obj_t* left = lv_obj_create(container);
   lv_obj_set_grid_cell(
     left,
@@ -132,7 +134,6 @@ void setupUI()
   create_msg_button(left, "THROTTLE NOT WORKING");
   create_msg_button(left, "LEAK IN THE BOAT");
 
-  /* ---------- RIGHT PANEL ---------- */
   lv_obj_t* right = lv_obj_create(container);
   lv_obj_set_grid_cell(
     right,
@@ -149,8 +150,6 @@ void setupUI()
   lv_obj_center(data_label);
 }
 
-
-/* ---------- Setup ---------- */
 void setup()
 {
   delay(3000);
@@ -170,9 +169,9 @@ void setup()
     Serial.println("Radio initialized!");
   }
 
-  radio.setChannel(108);
+  radio.setChannel(115);
   radio.setAutoAck(true);
-  radio.setRetries(3,5);     // telemetry style
+  radio.setRetries(3,5);
   radio.setDataRate(RF24_250KBPS);
   radio.setPALevel(RF24_PA_MAX);
 
@@ -180,8 +179,6 @@ void setup()
   radio.stopListening();
 }
 
-
-/* ---------- Loop ---------- */
 void loop()
 {
   lv_timer_handler();
@@ -189,7 +186,7 @@ void loop()
 
     if(millis() - lastSend > HEARTBEAT_INTERVAL)
   {
-    payload.data1 = 0;   // 0 = heartbeat
+    payload.data1 = 0; //heartbeat
     payload.data2 = 'H';
 
     for(int i=0;i<3;i++){
