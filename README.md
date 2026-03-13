@@ -62,6 +62,7 @@ This installs all required low-level drivers, including display support.
 - **Arduino_GigaDisplayTouch**
 - **RF24**
 - **TinyGPSPlus**
+- **Arduino_BMI270_BMM150**
 
 > **Note:** `Arduino_H7_Video` is included automatically with the GIGA board package and does not need to be installed manually.
 
