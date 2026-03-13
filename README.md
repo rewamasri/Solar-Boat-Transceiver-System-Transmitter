@@ -12,6 +12,9 @@ This project provides the foundation for the receiver-side embedded software, in
 - Arduino **GIGA R1 WiFi**
 - Arduino **GIGA Display Shield**
 - nRF24L01+PA+LNA
+- NEO-6M
+- BH1750
+- INA219
 - USB-C cable
 - Computer running macOS, Windows, or Linux
 
@@ -58,6 +61,7 @@ This installs all required low-level drivers, including display support.
 - **lvgl**
 - **Arduino_GigaDisplayTouch**
 - **RF24**
+- **TinyGPSPlus**
 
 > **Note:** `Arduino_H7_Video` is included automatically with the GIGA board package and does not need to be installed manually.
 
