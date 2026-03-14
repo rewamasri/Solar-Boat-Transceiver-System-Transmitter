@@ -67,10 +67,11 @@ void radioSendHeartbeat() {
       radio.write(&payload,sizeof(payload));
     }
 
-    // bool ok = 
     radio.write(&payload,sizeof(payload));
     Serial.println("Heartbeat Sent");
 
+    // need to get acks working 
+    // bool ok = radio.write(&payload, sizeof(payload));
     // if(ok) Serial.println("Heartbeat Sent OK");
     // else Serial.println("Heartbeat Failed");
 
