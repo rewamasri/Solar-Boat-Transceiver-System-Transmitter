@@ -1,11 +1,8 @@
-#include <Wire.h>
-#include <Adafruit_INA219.h>
+#include "sensors.h"
 
 Adafruit_INA219 ina219;
 
-void setup(){
-    Serial.begin(115200);
-    while(!Serial);
+void  sensorsInit(){
     Wire.begin();
 
     if(!ina219.begin()){
@@ -15,14 +12,14 @@ void setup(){
     Serial.println("INA219 ready");
 }
 
-void loop(){
-    float voltage = ina219.getBusVoltage_V();
-    float current - ina219.getCurrent_mA();
-    float power = ina219.getPower_mW();
+void sensorsUpdate(uint16_t &voltage, uint16_t &current){
+    float busVoltage_V = ina219.getBusVoltage_V();
+    float current_mArent = ina219.getCurrent_mA();
 
-    Serial.print("Voltage: "); Serial.print(voltage); Serial.println(" V");
-    Serial.print("Current: "); Serial.print(current); Serial.println(" mA");
-    Serial.print("Power:   "); Serial.print(power);   Serial.println(" mW");
+    voltage = (uint16_t)(busVoltage_V * 1000.0f);
+    current = (uint16_t)max(0.0f, current_mA);
+
+    Serial.print("Voltage: "); Serial.print(busVoltage_V); Serial.println(" V");
+    Serial.print("Current: "); Serial.print(current_mA); Serial.println(" mA");
     Serial.println("---");
-    delay(500);
 }
