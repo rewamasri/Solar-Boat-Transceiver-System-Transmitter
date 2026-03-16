@@ -29,23 +29,17 @@ void gpsPrint() {
         Serial.println(gps.location.lng(), 6);
     } else Serial.println(F("INVALID"));
 
-    // Serial.print(F("Altitude : "));
-    // if (gps.altitude.isValid()) {
-    //     Serial.print(gps.altitude.meters());
-    //     Serial.println(F(" m"));
-    // } else Serial.println(F("INVALID"));
+    Serial.print(F("Speed    : "));
+    if (gps.speed.isValid()) {
+        Serial.print(gps.speed.kmph());
+        Serial.println(F(" km/h"));
+    } else Serial.println(F("INVALID"));
 
-    // Serial.print(F("Speed    : "));
-    // if (gps.speed.isValid()) {
-    //     Serial.print(gps.speed.kmph());
-    //     Serial.println(F(" km/h"));
-    // } else Serial.println(F("INVALID"));
-
-    // Serial.print(F("Course   : "));
-    // if (gps.course.isValid()) {
-    //     Serial.print(gps.course.deg());
-    //     Serial.println(F("°"));
-    // } else Serial.println(F("INVALID"));
+    Serial.print(F("Course   : "));
+    if (gps.course.isValid()) {
+        Serial.print(gps.course.deg());
+        Serial.println(F("°"));
+    } else Serial.println(F("INVALID"));
 
     Serial.print(F("Date     : "));
     if (gps.date.isValid()) {
@@ -79,4 +73,20 @@ void gpsPrint() {
     // else Serial.println(F("INVALID"));
 
     Serial.println(F("================"));
+}
+void gpsUpdatePacket(uint32_t &latitude, uint32_t &longitude, uint16_t &speed, uint16_t &course) {
+    latitude = 0;
+    longitude = 0;
+    speed = 0;
+    course = 0;
+    if (gps.location.isValid()) {
+        latitude = gps.location.lat();
+        longitude = gps.location.lng();
+    }
+    if (gps.speed.isValid()) {
+        speed = gps.speed.kmph();
+    }
+    if (gps.course.isValid()) {
+        course = gps.course.deg();
+    }
 }

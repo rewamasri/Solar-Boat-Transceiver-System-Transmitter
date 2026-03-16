@@ -10,5 +10,6 @@
 void gpsInit();
 void gpsLoop();
 TinyGPSPlus gpsGet();
+void gpsUpdatePacket(uint32_t &latitude, uint32_t &longitude, uint16_t &speed, uint16_t &course);
 void gpsPrint();
 

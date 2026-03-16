@@ -7,4 +7,4 @@ extern Adafruit_INA219 ina219;
 extern BH1750 lightMeter;
 
 void sensorsInit();
-void sensorsUpdate(uint16_t &voltage, uint16_t &current, uint16_t &lux);
+void sensorsUpdate(uint32_t &voltage, uint16_t &current, uint16_t &lux);
