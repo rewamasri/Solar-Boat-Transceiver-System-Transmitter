@@ -2,6 +2,7 @@
 #include "radio.h"
 #include "imu.h"
 #include "gps.h"
+#include "sensors.h" 
 
 struct Telemetry {
   uint8_t type;
@@ -30,6 +31,9 @@ struct Telemetry {
 
 Telemetry packet;
 
+#define SEND_INTERVAL 5000 
+unsigned long lastSendTime = 0;
+
 // function to combine the packet
 void packagePacket() {
   packet.type = 2;
@@ -47,6 +51,7 @@ void packagePacket() {
 
   // voltage
   // current
+  sensorsUpdate(packet.voltage, packet.current); 
 
   // lux
 }
@@ -54,7 +59,6 @@ void packagePacket() {
 // function that calls to the sensors to send full data packets to the receiver
 void sendPacket(byte code) {
   Payload payload;
-
   payload.data1 = code;
   payload.data2 = 'A';
 
@@ -62,7 +66,7 @@ void sendPacket(byte code) {
   Serial.println(code);
 
   for(int i = 0; i < 5; i++) {
-    radioSend(payload);    
+    radioSend(payload);
     delay(10);
   }
 }
@@ -70,10 +74,17 @@ void setup() {
   Serial.begin(115200);
   while(!Serial);
 
+  Serial.println("Starting display...");
   display_setup();
+  Serial.println("Starting radio...");
   radioInit();
+  Serial.println("Starting IMU...");
   imuInit();
+  Serial.println("Starting GPS...");
   gpsInit();
+  Serial.println("Starting sensors...");
+  sensorsInit();
+  Serial.println("Setup complete.");
 }
 
 void loop() {
@@ -82,5 +93,13 @@ void loop() {
   imuUpdate();
   // sendPacket();
   gpsLoop();
+  unsigned long now = millis();
+
+  if (now - lastSendTime >= SEND_INTERVAL) {
+    lastSendTime = now;
+    packagePacket();          
+    radioSendHeartbeat();
+    sendPacket(packet.type);  
+  }
   delay(5);
 }

@@ -2,7 +2,7 @@
 
 RF24 radio(CE_PIN, CSN_PIN);
 
-const byte address[6] = "NODE1";
+const byte address[6] = "00001";
 
 bool radioReady = false;
 unsigned long lastSend = 0;
@@ -22,9 +22,9 @@ void radioInit() {
   Serial.print("Chip connected: ");
   Serial.println(radio.isChipConnected());
 
-  radio.setChannel(108);
+  radio.setChannel(115);
   radio.setAutoAck(true);
-  radio.setRetries(3,5);
+  radio.setRetries(3, 5);
   radio.setDataRate(RF24_250KBPS);
   radio.setPALevel(RF24_PA_LOW);
 
@@ -35,18 +35,16 @@ void radioInit() {
 }
 
 bool radioSend(Payload &payload) {
-  if(!radioReady) return false;
+  if (!radioReady) return false;
 
   bool ok = radio.write(&payload, sizeof(payload));
-
-  if(ok) Serial.println("Send OK");
+  if (ok) Serial.println("Send OK");
   else Serial.println("Send failed");
 
   return ok;
 }
 
-void sendMessage(byte code)
-{
+void sendMessage(byte code) {
   Payload payload;
 
   payload.data1 = code;
@@ -56,21 +54,21 @@ void sendMessage(byte code)
 }
 
 void radioSendHeartbeat() {
-  if(!radioReady) return;
+  if (!radioReady) return;
 
-  if(millis() - lastSend > HEARTBEAT_INTERVAL) {
+  if (millis() - lastSend > HEARTBEAT_INTERVAL) {
     Payload payload;
     payload.data1 = 0;
     payload.data2 = 'H';
 
-    for(int i=0;i<3;i++) {
-      radio.write(&payload,sizeof(payload));
+    for (int i = 0; i < 3; i++) {
+      radio.write(&payload, sizeof(payload));
     }
 
-    radio.write(&payload,sizeof(payload));
+    radio.write(&payload, sizeof(payload));
     Serial.println("Heartbeat Sent");
 
-    // need to get acks working 
+    // need to get acks working
     // bool ok = radio.write(&payload, sizeof(payload));
     // if(ok) Serial.println("Heartbeat Sent OK");
     // else Serial.println("Heartbeat Failed");
