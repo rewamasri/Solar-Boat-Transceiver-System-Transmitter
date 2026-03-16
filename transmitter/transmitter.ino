@@ -3,31 +3,6 @@
 #include "imu.h"
 #include "sensors.h" 
 
-struct Telemetry {
-  uint8_t type;
-
-  //neo6m
-  int32_t lat;
-  int32_t lon;
-
-  uint16_t speed;
-  uint16_t course;
-
-  //imu
-  int16_t roll;
-  int16_t pitch;
-
-  int16_t gyroZ;
-
-  //ina219
-  uint16_t voltage;
-  uint16_t current;
-
-  //bh1750
-  uint16_t lux;
-
-};
-
 Telemetry packet;
 
 #define SEND_INTERVAL 5000 
@@ -36,6 +11,7 @@ unsigned long lastSendTime = 0;
 // function to combine the packet
 void packagePacket() {
   packet.type = 2;
+  packet.data2 = 'A';
 
   // lat
   // long
@@ -56,16 +32,12 @@ void packagePacket() {
 }
 
 // function that calls to the sensors to send full data packets to the receiver
-void sendPacket(byte code) {
-  Payload payload;
-  payload.data1 = code;
-  payload.data2 = 'A';
+void sendPacket() {
 
-  Serial.print("Sending message code: ");
-  Serial.println(code);
+  Serial.print("Sending telemetry packet: ");
 
   for(int i = 0; i < 5; i++) {
-    radioSend(payload);
+    radioSend(packet);
     delay(10);
   }
 }
@@ -94,7 +66,7 @@ void loop() {
     lastSendTime = now;
     packagePacket();          
     radioSendHeartbeat();
-    sendPacket(packet.type);  
+    sendPacket();  
   }
   delay(5);
 }
