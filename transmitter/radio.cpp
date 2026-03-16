@@ -34,10 +34,10 @@ void radioInit() {
   radio.stopListening();
 }
 
-bool radioSend(Payload &payload) {
+bool radioSend(Telemetry &packet) {
   if (!radioReady) return false;
 
-  bool ok = radio.write(&payload, sizeof(payload));
+  bool ok = radio.write(&packet, sizeof(packet));
   if (ok) Serial.println("Send OK");
   else Serial.println("Send failed");
 
@@ -45,27 +45,27 @@ bool radioSend(Payload &payload) {
 }
 
 void sendMessage(byte code) {
-  Payload payload;
+  Telemetry packet;
 
-  payload.data1 = code;
-  payload.data2 = 'A';
+  packet.type = code;
+  packet.data2 = 'A';
 
-  radioSend(payload);
+  radioSend(packet);
 }
 
 void radioSendHeartbeat() {
   if (!radioReady) return;
 
   if (millis() - lastSend > HEARTBEAT_INTERVAL) {
-    Payload payload;
-    payload.data1 = 0;
-    payload.data2 = 'H';
+    Telemetry packet;
+    packet.type = 0;
+    packet.data2 = 'H';
 
     for (int i = 0; i < 3; i++) {
-      radio.write(&payload, sizeof(payload));
+      radio.write(&packet, sizeof(packet));
     }
 
-    radio.write(&payload, sizeof(payload));
+    radio.write(&packet, sizeof(packet));
     Serial.println("Heartbeat Sent");
 
     // need to get acks working

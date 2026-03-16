@@ -11,15 +11,23 @@
 
 extern bool radioReady;
 
-struct Payload {
-  byte data1;
+struct Telemetry {
+  uint8_t type;
   char data2;
+  int32_t lat;
+  int32_t lon;
+  uint16_t speed;
+  uint16_t course;
+  int16_t roll;
+  int16_t pitch;
+  int16_t gyroZ;
+  uint16_t voltage;
+  uint16_t current;
+  uint16_t lux;
 };
 
-extern Payload payload;
-
 void radioInit();
-bool radioSend(Payload &payload);
+bool radioSend(Telemetry &packet);
 void radioSendHeartbeat();
 
 // wrapper for GUI distress butter
