@@ -14,16 +14,23 @@ void packagePacket() {
   packet.type = 2;
   packet.data2 = 'A';
 
+  package.lat = 0;
+  package.lon = 1;
   // lat
   // long
 
   // speed
   // course degree
+  package.speed = 2;
+  package.course = 3;
 
   // roll
   // pitch
+  package.roll = 4;
+  package.pitch = 5;
 
   // gyroscope
+  package.gyroZ = 6;
 
   // voltage
   // current
