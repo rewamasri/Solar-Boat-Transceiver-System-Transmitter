@@ -50,7 +50,7 @@ void packagePacket() {
 
   // voltage
   // current
-  sensorsUpdate(packet.voltage, packet.current); 
+  sensorsUpdate(packet.voltage, packet.current, packet.lux); 
 
   // lux
 }
