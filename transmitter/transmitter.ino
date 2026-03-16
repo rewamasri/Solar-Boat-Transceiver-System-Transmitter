@@ -1,6 +1,7 @@
 #include "gui.h"
 #include "radio.h"
 #include "imu.h"
+#include "gps.h"
 
 struct Telemetry {
   uint8_t type;
@@ -72,6 +73,7 @@ void setup() {
   display_setup();
   radioInit();
   imuInit();
+  gpsInit();
 }
 
 void loop() {
@@ -79,5 +81,6 @@ void loop() {
   radioSendHeartbeat();
   imuUpdate();
   // sendPacket();
+  gpsLoop();
   delay(5);
 }
