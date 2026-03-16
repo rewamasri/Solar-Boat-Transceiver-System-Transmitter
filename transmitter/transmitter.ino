@@ -1,6 +1,7 @@
 #include "gui.h"
 #include "radio.h"
 #include "imu.h"
+#include "gps.h"
 #include "sensors.h" 
 
 struct Telemetry {
@@ -79,6 +80,8 @@ void setup() {
   radioInit();
   Serial.println("Starting IMU...");
   imuInit();
+  Serial.println("Starting GPS...");
+  gpsInit();
   Serial.println("Starting sensors...");
   sensorsInit();
   Serial.println("Setup complete.");
@@ -88,6 +91,8 @@ void loop() {
   display_loop();
   radioSendHeartbeat();
   imuUpdate();
+  // sendPacket();
+  gpsLoop();
   unsigned long now = millis();
 
   if (now - lastSendTime >= SEND_INTERVAL) {
