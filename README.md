@@ -63,6 +63,12 @@ This installs all required low-level drivers, including display support.
 - **RF24**
 - **TinyGPSPlus**
 - **Arduino_BMI270_BMM150**
+- Adafruit INA219
+- Adafruit BusIO
+- Adafruit GFX Library
+- Adafruit NeoPixel
+- Adafruit SSD1306
+- BH1750
 
 > **Note:** `Arduino_H7_Video` is included automatically with the GIGA board package and does not need to be installed manually.
 
