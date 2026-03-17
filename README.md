@@ -142,6 +142,7 @@ If the screen remains blank:
 | SCK | SPI SCK | SPI Clock |
 
 > **Note:** Using the `YL-105 Adapter Board for NRF24L01`
+
 > **Troubleshooting tips:**
 > - Do not use in close range
 > - Interfence occurs when close to walls and floors
