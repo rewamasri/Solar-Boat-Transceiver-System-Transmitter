@@ -2,7 +2,7 @@
 
 RF24 radio(CE_PIN, CSN_PIN);
 
-const byte address[6] = "00001";
+const byte address[6] = "NODE1";
 
 bool radioReady = false;
 unsigned long lastSend = 0;
@@ -22,7 +22,7 @@ void radioInit() {
   Serial.print("Chip connected: ");
   Serial.println(radio.isChipConnected());
 
-  radio.setChannel(115);
+  radio.setChannel(108);
   radio.setAutoAck(true);
   radio.setRetries(3, 5);
   radio.setDataRate(RF24_250KBPS);
