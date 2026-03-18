@@ -152,7 +152,7 @@ void updateDataUI() {
   }
 
   uint16_t voltage, current, lux;
-  sensorsUpdate(voltage, current, lux);
+    sensorsUpdate(voltage, current, lux);
 
   char dc_buf[64];
   snprintf(dc_buf, sizeof(dc_buf), "DC: %dmV | %dmA", voltage, current);

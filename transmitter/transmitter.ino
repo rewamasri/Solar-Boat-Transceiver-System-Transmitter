@@ -18,36 +18,38 @@ void packagePacket() {
   TinyGPSPlus gps = gpsGet();
 
   if (gps.location.isValid()) {
-    packet.lat = gps.location.lat();
-    packet.lng = gps.location.lng();
+    packet.lat = gps.location.lat() * 1e6;
+    packet.lng = gps.location.lng() * 1e6;
   } else {
     packet.lat = 0;
     packet.lng = 0;
   }
 
   if (gps.speed.isValid()) {
-    packet.speed = gps.speed.kmph();
+    packet.speed = gps.speed.kmph() * 10;
   } else {
     packet.speed = 0;
   }
 
   if (gps.course.isValid()) {
-    packet.course = gps.course.deg();
+    packet.course = gps.course.deg() * 10;
   } else {
     packet.course = 0;
   }
 
-  packet.heading = getHeading();
+  packet.heading = getHeading() * 10;
 
-  packet.accelX = getAccelX();
-  packet.accelY = getAccelY();
-  packet.accelZ = getAccelZ();
+  packet.accelX = getAccelX() * 100;
+  packet.accelY = getAccelY() * 100;
+  packet.accelZ = getAccelZ() * 100;
 
-  packet.gyroX = getGyroX();
-  packet.gyroY = getGyroY();
-  packet.gyroZ = getGyroZ();
+  packet.gyroZ = getGyroZ() * 10;
 
-  sensorsUpdate(packet.voltage, packet.current, packet.lux);
+  uint16_t voltage, current, lux;
+  sensorsUpdate(voltage, current, lux);
+  packet.voltage = voltage;
+  packet.current = current;
+  packet.lux = lux;
 }
 
 void sendPacket() {
@@ -88,6 +90,8 @@ void loop() {
   display_loop();
   radioSendHeartbeat();
 
+  // delay(10000);
+  // unsigned long now = millis();
   unsigned long now = millis();
 
   if (now - lastSendTime >= SEND_INTERVAL) {

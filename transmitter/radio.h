@@ -15,15 +15,15 @@ struct Telemetry {
   uint8_t type;
   char data2;
 
-  float lat;
-  float lng;
-  float speed;
-  float course;
+  int32_t lat;
+  int32_t lng;
+  int16_t speed;
+  int16_t course;
 
-  float heading;
+  int16_t heading;
 
-  float accelX, accelY, accelZ;
-  float gyroX, gyroY, gyroZ;
+  int16_t accelX, accelY, accelZ;
+  int16_t gyroZ;
 
   uint16_t voltage;
   uint16_t current;

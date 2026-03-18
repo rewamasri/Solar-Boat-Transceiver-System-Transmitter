@@ -1,5 +1,6 @@
 #include "gps.h"
 
+#define SEND_DEBUG_MESSAGES false
 static TinyGPSPlus gps;
 
 void gpsInit() {
@@ -12,24 +13,26 @@ void gpsLoop() {
         gps.encode(c);
     }
 
-    Serial.print("SATS: ");
-    Serial.println(gps.satellites.value());
+    if (SEND_DEBUG_MESSAGES) {
+        Serial.print("SATS: ");
+        Serial.println(gps.satellites.value());
 
-    if (gps.location.isUpdated()) {
-        Serial.print("LAT: ");
-        Serial.print(gps.location.lat(), 6);
-        Serial.print(" | LNG: ");
-        Serial.print(gps.location.lng(), 6);
+        if (gps.location.isUpdated()) {
+            Serial.print("LAT: ");
+            Serial.print(gps.location.lat(), 6);
+            Serial.print(" | LNG: ");
+            Serial.print(gps.location.lng(), 6);
 
-        Serial.print(" | SATS: ");
-        Serial.print(gps.satellites.value());
+            Serial.print(" | SATS: ");
+            Serial.print(gps.satellites.value());
 
-        Serial.print(" | TIME: ");
-        Serial.print(gps.time.hour());
-        Serial.print(":");
-        Serial.print(gps.time.minute());
-        Serial.print(":");
-        Serial.println(gps.time.second());
+            Serial.print(" | TIME: ");
+            Serial.print(gps.time.hour());
+            Serial.print(":");
+            Serial.print(gps.time.minute());
+            Serial.print(":");
+            Serial.println(gps.time.second());
+        }
     }
 }
 
