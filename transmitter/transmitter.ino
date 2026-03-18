@@ -12,7 +12,7 @@ Telemetry packet;
 unsigned long lastSendTime = 0;
 
 void packagePacket() {
-  packet.type = 2;
+  packet.type = 100;
   packet.data2 = 'A';
 
   TinyGPSPlus gps = gpsGet();
