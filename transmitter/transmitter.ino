@@ -2,76 +2,100 @@
 #include "radio.h"
 #include "imu.h"
 #include "gps.h"
-#include "sensors.h" 
+#include "sensor.h"
+
+#include <TinyGPS++.h>
 
 Telemetry packet;
 
-#define SEND_INTERVAL 5000 
+#define SEND_INTERVAL 500
 unsigned long lastSendTime = 0;
 
-// function to combine the packet
 void packagePacket() {
   packet.type = 2;
   packet.data2 = 'A';
 
-  // lat
-  // long
+  TinyGPSPlus gps = gpsGet();
 
-  // speed
-  // course degree
+  if (gps.location.isValid()) {
+    packet.lat = gps.location.lat();
+    packet.lng = gps.location.lng();
+  } else {
+    packet.lat = 0;
+    packet.lng = 0;
+  }
 
-  // roll
-  // pitch
+  if (gps.speed.isValid()) {
+    packet.speed = gps.speed.kmph();
+  } else {
+    packet.speed = 0;
+  }
 
-  // gyroscope
+  if (gps.course.isValid()) {
+    packet.course = gps.course.deg();
+  } else {
+    packet.course = 0;
+  }
 
-  // voltage
-  // current
-  sensorsUpdate(packet.voltage, packet.current, packet.lux); 
+  packet.heading = getHeading();
 
-  // lux
+  packet.accelX = getAccelX();
+  packet.accelY = getAccelY();
+  packet.accelZ = getAccelZ();
+
+  packet.gyroX = getGyroX();
+  packet.gyroY = getGyroY();
+  packet.gyroZ = getGyroZ();
+
+  sensorsUpdate(packet.voltage, packet.current, packet.lux);
 }
 
-// function that calls to the sensors to send full data packets to the receiver
 void sendPacket() {
+  Serial.println("Sending telemetry packet");
 
-  Serial.print("Sending telemetry packet: ");
-
-  for(int i = 0; i < 5; i++) {
+  for (int i = 0; i < 5; i++) {
     radioSend(packet);
     delay(10);
   }
 }
+
 void setup() {
   Serial.begin(115200);
-  while(!Serial);
+  while (!Serial);
 
   Serial.println("Starting display...");
   display_setup();
+
   Serial.println("Starting radio...");
   radioInit();
+
   Serial.println("Starting IMU...");
   imuInit();
+
   Serial.println("Starting GPS...");
   gpsInit();
+
   Serial.println("Starting sensors...");
   sensorsInit();
+
   Serial.println("Setup complete.");
 }
 
 void loop() {
+  gpsLoop();
+  imuUpdate();
+
   display_loop();
   radioSendHeartbeat();
-  imuUpdate();
-  // sendPacket();
-  gpsLoop();
+
   unsigned long now = millis();
 
   if (now - lastSendTime >= SEND_INTERVAL) {
     lastSendTime = now;
-    packagePacket();          
-    radioSendHeartbeat();
-    sendPacket();  
+
+    packagePacket();
+    sendPacket();
   }
+
   delay(5);
 }

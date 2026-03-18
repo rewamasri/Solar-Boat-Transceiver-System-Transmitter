@@ -1,8 +1,21 @@
 #include "gui.h"
 #include <Arduino.h>
 
-// forward declaration 
+#include "gps.h"
+#include "imu.h"
+#include "sensor.h"
+
+#include <TinyGPS++.h> 
+
+// forward declarations
 void sendMessage(byte code);
+void updateDataUI();
+void gpsLoop();
+
+lv_obj_t* gps_label;
+lv_obj_t* lux_label;
+lv_obj_t* dc_label;
+lv_obj_t* imu_label;
 
 Arduino_H7_Video Display(800, 480, GigaDisplayShield);
 Arduino_GigaDisplayTouch Touch;
@@ -78,22 +91,40 @@ static void setupUI() {
   create_msg_button(left, "THROTTLE NOT WORKING");
   create_msg_button(left, "LEAK IN THE BOAT");
 
-  lv_obj_t* right = lv_obj_create(container);
+  // lv_obj_t* data_label = lv_label_create(right);
+  // lv_label_set_text(data_label, "Radio Ready");
+  // lv_obj_set_style_text_font(data_label, &lv_font_montserrat_14, 0);
+  // lv_obj_center(data_label);
 
+  lv_obj_t* right = lv_obj_create(container);
   lv_obj_set_grid_cell(right, LV_GRID_ALIGN_STRETCH, 1, 1, LV_GRID_ALIGN_STRETCH, 1, 1);
 
   lv_obj_set_style_bg_color(right, lv_color_hex(0xF2D86B), 0);
   lv_obj_set_style_radius(right, 12, 0);
+  lv_obj_set_style_pad_all(right, 10, 0);
 
-  lv_obj_t* data_label = lv_label_create(right);
-  lv_label_set_text(data_label, "Radio Ready");
-  lv_obj_set_style_text_font(data_label, &lv_font_montserrat_14, 0);
-  lv_obj_center(data_label);
+  lv_obj_set_flex_flow(right, LV_FLEX_FLOW_COLUMN);
+  lv_obj_set_flex_align(right, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+
+  gps_label = lv_label_create(right);
+  lv_label_set_text(gps_label, "GPS: --");
+
+  lux_label = lv_label_create(right);
+  lv_label_set_text(lux_label, "Lux: --");
+
+  dc_label = lv_label_create(right);
+  lv_label_set_text(dc_label, "DC: --");
+
+  imu_label = lv_label_create(right);
+  lv_label_set_text(imu_label, "IMU: --");
 }
 
 void display_setup() {
   delay(3000);
 
+  Serial.begin(9600);
+  gpsInit(); 
+  
   Display.begin();
   Touch.begin();
   lv_init();
@@ -102,5 +133,39 @@ void display_setup() {
 }
 
 void display_loop() {
+  gpsLoop();
+  updateDataUI(); 
   lv_timer_handler();
+}
+
+void updateDataUI() {
+
+  TinyGPSPlus gps = gpsGet();
+
+  if (gps.location.isValid()) {
+    char buf[64];
+    snprintf(buf, sizeof(buf), "GPS: %.5f, %.5f",
+             gps.location.lat(), gps.location.lng());
+    lv_label_set_text(gps_label, buf);
+  } else {
+    lv_label_set_text(gps_label, "GPS: INVALID");
+  }
+
+  uint16_t voltage, current, lux;
+  sensorsUpdate(voltage, current, lux);
+
+  char dc_buf[64];
+  snprintf(dc_buf, sizeof(dc_buf), "DC: %dmV | %dmA", voltage, current);
+  lv_label_set_text(dc_label, dc_buf);
+
+  char lux_buf[32];
+  snprintf(lux_buf, sizeof(lux_buf), "Lux: %d lx", lux);
+  lv_label_set_text(lux_label, lux_buf);
+
+  imuUpdate();
+
+  char imu_buf[64];
+  snprintf(imu_buf, sizeof(imu_buf), "IMU: %.1f° %s",
+           getHeading(), getCompassDirection());
+  lv_label_set_text(imu_label, imu_buf);
 }

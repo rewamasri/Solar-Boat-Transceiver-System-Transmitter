@@ -11,13 +11,32 @@ void gpsLoop() {
         char c = GPS_SERIAL.read();
         gps.encode(c);
     }
+
+    Serial.print("SATS: ");
+    Serial.println(gps.satellites.value());
+
     if (gps.location.isUpdated()) {
-        gpsPrint();
+        Serial.print("LAT: ");
+        Serial.print(gps.location.lat(), 6);
+        Serial.print(" | LNG: ");
+        Serial.print(gps.location.lng(), 6);
+
+        Serial.print(" | SATS: ");
+        Serial.print(gps.satellites.value());
+
+        Serial.print(" | TIME: ");
+        Serial.print(gps.time.hour());
+        Serial.print(":");
+        Serial.print(gps.time.minute());
+        Serial.print(":");
+        Serial.println(gps.time.second());
     }
 }
+
 TinyGPSPlus gpsGet() {
     return gps;
 }
+
 void gpsPrint() {
 
     Serial.println(F("=== GPS Data ==="));

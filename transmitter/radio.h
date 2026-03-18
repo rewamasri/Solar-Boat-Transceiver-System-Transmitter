@@ -14,13 +14,17 @@ extern bool radioReady;
 struct Telemetry {
   uint8_t type;
   char data2;
-  int32_t lat;
-  int32_t lon;
-  uint16_t speed;
-  uint16_t course;
-  int16_t roll;
-  int16_t pitch;
-  int16_t gyroZ;
+
+  float lat;
+  float lng;
+  float speed;
+  float course;
+
+  float heading;
+
+  float accelX, accelY, accelZ;
+  float gyroX, gyroY, gyroZ;
+
   uint16_t voltage;
   uint16_t current;
   uint16_t lux;
@@ -30,7 +34,6 @@ void radioInit();
 bool radioSend(Telemetry &packet);
 void radioSendHeartbeat();
 
-// wrapper for GUI distress butter
 void sendMessage(byte code);
 
 #endif
