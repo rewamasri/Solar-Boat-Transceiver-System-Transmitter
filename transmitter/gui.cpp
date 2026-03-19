@@ -10,7 +10,6 @@
 // forward declarations
 void sendMessage(byte code);
 void updateDataUI();
-void gpsLoop();
 
 lv_obj_t* gps_label;
 lv_obj_t* lux_label;
@@ -123,7 +122,6 @@ void display_setup() {
   delay(3000);
 
   Serial.begin(9600);
-  gpsInit(); 
   
   Display.begin();
   Touch.begin();
@@ -132,27 +130,30 @@ void display_setup() {
   setupUI();
 }
 
-void display_loop() {
-  gpsLoop();
-  updateDataUI(); 
+void display_loop(const Telemetry& sensorData) {
+  if (sensorData.type == 100) {
+    updateDataUI(sensorData);
+  }
   lv_timer_handler();
 }
 
-void updateDataUI() {
+void updateDataUI(const Telemetry& sensorData) {
 
   TinyGPSPlus gps = gpsGet();
 
   if (gps.location.isValid()) {
     char buf[64];
     snprintf(buf, sizeof(buf), "GPS: %.5f, %.5f",
-             gps.location.lat(), gps.location.lng());
+             sensorData.lat, sensorData.lng);
     lv_label_set_text(gps_label, buf);
   } else {
     lv_label_set_text(gps_label, "GPS: INVALID");
   }
 
   uint16_t voltage, current, lux;
-  sensorsUpdate(voltage, current, lux);
+  voltage = sensorData.voltage;
+  current = sensorData.current;
+  lux = sensorData.lux;
 
   char dc_buf[64];
   snprintf(dc_buf, sizeof(dc_buf), "DC: %dmV | %dmA", voltage, current);

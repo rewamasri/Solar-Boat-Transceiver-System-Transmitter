@@ -12,23 +12,21 @@
 extern bool radioReady;
 
 struct Telemetry {
-  uint8_t type;
-  char data2;
-
-  float lat;
-  float lng;
-  float speed;
-  float course;
-
-  float heading;
-
-  float accelX, accelY, accelZ;
-  float gyroX, gyroY, gyroZ;
-
-  uint16_t voltage;
-  uint16_t current;
-  uint16_t lux;
-};
+    uint8_t  type;          // 1
+    char     data2;         // 1
+    int32_t  lat;           // 4  (degrees * 1e6)
+    int32_t  lng;           // 4  (degrees * 1e6)
+    int16_t  speed;         // 2  (kmph * 10)
+    int16_t  course;        // 2  (degrees * 10)
+    int16_t  heading;       // 2  (degrees * 10)
+    int16_t  accelX;        // 2  (m/s² * 100)
+    int16_t  accelY;        // 2
+    int16_t  accelZ;        // 2
+    int16_t  gyroZ;         // 2
+    uint16_t voltage;       // 2  (mV)
+    uint16_t current;       // 2  (mA)
+    uint16_t  lux;           // 1
+} __attribute__((packed));   
 
 void radioInit();
 bool radioSend(Telemetry &packet);

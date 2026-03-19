@@ -22,11 +22,11 @@ void radioInit() {
   Serial.print("Chip connected: ");
   Serial.println(radio.isChipConnected());
 
-  radio.setChannel(115);
+  radio.setChannel(76);
   radio.setAutoAck(true);
-  radio.setRetries(3, 5);
+  radio.setRetries(15, 15);
   radio.setDataRate(RF24_250KBPS);
-  radio.setPALevel(RF24_PA_LOW);
+  radio.setPALevel(RF24_PA_MAX);
 
   radio.printDetails();
 
@@ -39,7 +39,7 @@ bool radioSend(Telemetry &packet) {
 
   bool ok = radio.write(&packet, sizeof(packet));
   if (ok) Serial.println("Send OK");
-  else Serial.println("Send failed");
+  // else Serial.println("Send failed");
 
   return ok;
 }
@@ -57,15 +57,11 @@ void radioSendHeartbeat() {
   if (!radioReady) return;
 
   if (millis() - lastSend > HEARTBEAT_INTERVAL) {
-    Telemetry packet;
-    packet.type = 0;
-    packet.data2 = 'H';
+    Telemetry heartbeatPacket;
+    heartbeatPacket.type = 0;
+    heartbeatPacket.data2 = 'H';
 
-    for (int i = 0; i < 3; i++) {
-      radio.write(&packet, sizeof(packet));
-    }
-
-    radio.write(&packet, sizeof(packet));
+    radio.write(&heartbeatPacket, sizeof(heartbeatPacket));
     Serial.println("Heartbeat Sent");
 
     // need to get acks working

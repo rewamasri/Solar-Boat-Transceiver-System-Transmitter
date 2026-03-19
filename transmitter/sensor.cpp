@@ -30,7 +30,7 @@ void sensorsUpdate(uint16_t &voltage, uint16_t &current, uint16_t &lux){
     // Serial.print("Current: "); Serial.print(current_mA); Serial.println(" mA");
     // Serial.println("---");
 
-    // lux = (uint16_t)lightMeter.readLightLevel();
+    lux = (uint16_t)lightMeter.readLightLevel();
     // Serial.print("Lux: "); Serial.print(lux); Serial.println(" lx");
     // Serial.println("---");
 }
