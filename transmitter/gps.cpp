@@ -6,7 +6,7 @@ void gpsInit() {
     GPS_SERIAL.begin(GPS_BAUD);
     Serial.println("GPS module initialized!");
 }
-void gpsLoop() {
+void gpsUpdate() {
     while (GPS_SERIAL.available() > 0) {
         char c = GPS_SERIAL.read();
         gps.encode(c);

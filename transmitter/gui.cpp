@@ -163,10 +163,10 @@ void updateDataUI(const Telemetry& sensorData) {
   snprintf(lux_buf, sizeof(lux_buf), "Lux: %d lx", lux);
   lv_label_set_text(lux_label, lux_buf);
 
-  imuUpdate();
+  // imuUpdate(); <-- don't update unless we need to! (we should alr have heading from sensorData packet input) -TJ
 
   char imu_buf[64];
   snprintf(imu_buf, sizeof(imu_buf), "IMU: %.1f° %s",
-           getHeading(), getCompassDirection());
+           getHeading(), getCompassDirection(sensorData)); // changed getCompassDirection to overloaded method -TJ
   lv_label_set_text(imu_label, imu_buf);
 }

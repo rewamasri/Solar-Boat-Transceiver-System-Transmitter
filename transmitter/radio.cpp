@@ -22,7 +22,7 @@ void radioInit() {
   Serial.print("Chip connected: ");
   Serial.println(radio.isChipConnected());
 
-  radio.setChannel(76);
+  radio.setChannel(115);
   radio.setAutoAck(true);
   radio.setRetries(15, 15);
   radio.setDataRate(RF24_250KBPS);
@@ -45,7 +45,7 @@ bool radioSend(Telemetry &packet) {
 }
 
 void sendMessage(byte code) {
-  Telemetry packet;
+  Telemetry packet = {};
 
   packet.type = code;
   packet.data2 = 'A';
@@ -57,7 +57,7 @@ void radioSendHeartbeat() {
   if (!radioReady) return;
 
   if (millis() - lastSend > HEARTBEAT_INTERVAL) {
-    Telemetry heartbeatPacket;
+    Telemetry heartbeatPacket = {};
     heartbeatPacket.type = 0;
     heartbeatPacket.data2 = 'H';
 

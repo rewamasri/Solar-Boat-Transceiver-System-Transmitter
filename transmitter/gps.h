@@ -7,7 +7,7 @@
 #define GPS_BAUD 9600
 
 void gpsInit();
-void gpsLoop();
+void gpsUpdate();
 TinyGPSPlus gpsGet();
 void gpsPrint();
 

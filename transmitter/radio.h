@@ -25,7 +25,7 @@ struct Telemetry {
     int16_t  gyroZ;         // 2
     uint16_t voltage;       // 2  (mV)
     uint16_t current;       // 2  (mA)
-    uint16_t  lux;           // 1
+    uint16_t  lux;           // 2
 } __attribute__((packed));   
 
 void radioInit();

@@ -3,6 +3,7 @@
 
 #include <Arduino.h>
 #include "Arduino_BMI270_BMM150.h"
+#include "radio.h"
 
 void imuInit();
 
@@ -24,5 +25,7 @@ float getHeading();
 
 // returns compass direction
 const char* getCompassDirection();
+const char* getCompassDirection(const Telemetry& sensorData);
+const char* deriveCardinalityFromHeading(float headingIn);
 
 #endif

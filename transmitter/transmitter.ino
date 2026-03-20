@@ -47,7 +47,7 @@ void packagePacket() {
   packet.gyroZ = getGyroZ() * 10.0f;
 
   uint16_t voltage, current, lux;
-  sensorsUpdate(voltage, current, lux);
+  sensorsUpdate(voltage, current, lux); // TODO: consider changing this sensorsUpdate() to where imuUpdate() and gpsUpdate() are
   packet.voltage = voltage;
   packet.current = current;
   packet.lux = lux;
@@ -96,9 +96,6 @@ void setup() {
 }
 
 void loop() {
-  gpsLoop();
-  imuUpdate();
-
   display_loop(sensorDataComposite);
   radioSendHeartbeat();
 
@@ -107,6 +104,8 @@ void loop() {
   if (now - lastSendTime >= SEND_INTERVAL) {
     lastSendTime = now;
 
+    gpsUpdate();
+    imuUpdate();
     packagePacket();
     sendPacket();
   }
