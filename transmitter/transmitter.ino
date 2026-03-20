@@ -99,7 +99,6 @@ void loop() {
   gpsLoop();
   imuUpdate();
 
-  display_loop(sensorDataComposite);
   radioSendHeartbeat();
 
   unsigned long now = millis();
@@ -110,6 +109,7 @@ void loop() {
     packagePacket();
     sendPacket();
   }
-
+  
+  display_loop(sensorDataComposite);
   delay(5);
 }

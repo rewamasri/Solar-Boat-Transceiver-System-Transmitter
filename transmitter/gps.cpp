@@ -11,26 +11,6 @@ void gpsLoop() {
         char c = GPS_SERIAL.read();
         gps.encode(c);
     }
-
-    // Serial.print("SATS: ");
-    // Serial.println(gps.satellites.value());
-
-    // if (gps.location.isUpdated()) {
-    //     Serial.print("LAT: ");
-    //     Serial.print(gps.location.lat(), 6);
-    //     Serial.print(" | LNG: ");
-    //     Serial.print(gps.location.lng(), 6);
-
-    //     Serial.print(" | SATS: ");
-    //     Serial.print(gps.satellites.value());
-
-    //     Serial.print(" | TIME: ");
-    //     Serial.print(gps.time.hour());
-    //     Serial.print(":");
-    //     Serial.print(gps.time.minute());
-    //     Serial.print(":");
-    //     Serial.println(gps.time.second());
-    // }
 }
 
 TinyGPSPlus gpsGet() {
@@ -47,24 +27,6 @@ void gpsPrint() {
         Serial.print(F(", "));
         Serial.println(gps.location.lng(), 6);
     } else Serial.println(F("INVALID"));
-
-    // Serial.print(F("Altitude : "));
-    // if (gps.altitude.isValid()) {
-    //     Serial.print(gps.altitude.meters());
-    //     Serial.println(F(" m"));
-    // } else Serial.println(F("INVALID"));
-
-    // Serial.print(F("Speed    : "));
-    // if (gps.speed.isValid()) {
-    //     Serial.print(gps.speed.kmph());
-    //     Serial.println(F(" km/h"));
-    // } else Serial.println(F("INVALID"));
-
-    // Serial.print(F("Course   : "));
-    // if (gps.course.isValid()) {
-    //     Serial.print(gps.course.deg());
-    //     Serial.println(F("°"));
-    // } else Serial.println(F("INVALID"));
 
     Serial.print(F("Date     : "));
     if (gps.date.isValid()) {
@@ -91,11 +53,6 @@ void gpsPrint() {
     if (gps.satellites.isValid())
         Serial.println(gps.satellites.value());
     else Serial.println(F("INVALID"));
-
-    // Serial.print(F("HDOP     : "));
-    // if (gps.hdop.isValid())
-    //     Serial.println(gps.hdop.hdop());
-    // else Serial.println(F("INVALID"));
 
     Serial.println(F("================"));
 }

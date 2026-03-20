@@ -139,34 +139,32 @@ void display_loop(const Telemetry& sensorData) {
 
 void updateDataUI(const Telemetry& sensorData) {
 
-  TinyGPSPlus gps = gpsGet();
+  float lat = sensorData.lat/1e6f;
+  float lng = sensorData.lng/1e6f;
 
-  if (gps.location.isValid()) {
+  if (sensorData.lat != 0 && sensorData.lng !=0) {
     char buf[64];
-    snprintf(buf, sizeof(buf), "GPS: %.5f, %.5f",
-             sensorData.lat, sensorData.lng);
+    snprintf(buf, sizeof(buf), "GPS: %.5f, %.5f", lat, lng);
     lv_label_set_text(gps_label, buf);
   } else {
     lv_label_set_text(gps_label, "GPS: INVALID");
   }
 
-  uint16_t voltage, current, lux;
+  uint16_t voltage, current, lux = 0;
   voltage = sensorData.voltage;
   current = sensorData.current;
   lux = sensorData.lux;
 
   char dc_buf[64];
-  snprintf(dc_buf, sizeof(dc_buf), "DC: %dmV | %dmA", voltage, current);
+  snprintf(dc_buf, sizeof(dc_buf), "DC: %dV | %dmA", voltage, current);
   lv_label_set_text(dc_label, dc_buf);
 
   char lux_buf[32];
-  snprintf(lux_buf, sizeof(lux_buf), "Lux: %d lx", lux);
+  snprintf(lux_buf, sizeof(lux_buf), "Lux: %d lx", sensorData.lux);
   lv_label_set_text(lux_label, lux_buf);
 
-  imuUpdate();
-
+  float heading = sensorData.heading / 10.0f;
   char imu_buf[64];
-  snprintf(imu_buf, sizeof(imu_buf), "IMU: %.1f° %s",
-           getHeading(), getCompassDirection());
+  snprintf(imu_buf, sizeof(imu_buf), "IMU: %.1f° %s", heading, getCompassDirection());
   lv_label_set_text(imu_label, imu_buf);
 }
