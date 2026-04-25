@@ -11,16 +11,16 @@ void radioInit() {
   SPI.begin();
 
   if (!radio.begin()) {
-    Serial.println("Radio hardware not responding!");
+    // Serial.println("Radio hardware not responding!");
     radioReady = false;
     return;
   }
 
-  Serial.println("Radio initialized!");
+  // Serial.println("Radio initialized!");
   radioReady = true;
 
-  Serial.print("Chip connected: ");
-  Serial.println(radio.isChipConnected());
+  // Serial.print("Chip connected: ");
+  // Serial.println(radio.isChipConnected());
 
   radio.setChannel(76);
   radio.setAutoAck(true);
@@ -38,7 +38,7 @@ bool radioSend(Telemetry &packet) {
   if (!radioReady) return false;
 
   bool ok = radio.write(&packet, sizeof(packet));
-  if (ok) Serial.println("Send OK");
+  // if (ok) Serial.println("Send OK");
   // else Serial.println("Send failed");
 
   return ok;
@@ -62,7 +62,7 @@ void radioSendHeartbeat() {
     heartbeatPacket.data2 = 'H';
 
     radio.write(&heartbeatPacket, sizeof(heartbeatPacket));
-    Serial.println("Heartbeat Sent");
+    // Serial.println("Heartbeat Sent");
 
     // need to get acks working
     // bool ok = radio.write(&payload, sizeof(payload));

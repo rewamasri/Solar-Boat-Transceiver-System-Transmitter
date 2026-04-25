@@ -23,13 +23,13 @@ void imuInit() {
   delay(100);
 
   if (!imu.begin()) {
-    Serial.println("IMU initialization failed!");
+    // Serial.println("IMU initialization failed!");
     while (1);
   }
 
   lastTime = millis();
 
-  Serial.println("IMU ready (gyro heading mode)");
+  // Serial.println("IMU ready (gyro heading mode)");
 }
 
 void imuUpdate() {

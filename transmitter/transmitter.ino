@@ -52,15 +52,15 @@ void packagePacket() {
   packet.current = current;
   packet.lux = lux;
 
-  Serial.print("Packaged telemetry packet, size of packet: ");
-  Serial.print(sizeof(packet));
-  Serial.print("\n");
+  // Serial.print("Packaged telemetry packet, size of packet: ");
+  // Serial.print(sizeof(packet));
+  // Serial.print("\n");
 
   sensorDataComposite = packet;
 }
 
 void sendPacket() {
-  Serial.println("Sending telemetry packet...");
+  // Serial.println("Sending telemetry packet...");
 
   // for (int i = 0; i < 5; i++) {
   //   radioSend(packet);
@@ -68,30 +68,30 @@ void sendPacket() {
   // }
   bool ok = radioSend(packet);
   if (ok) {
-    Serial.println("Telemetry packet sent!");
+    // Serial.println("Telemetry packet sent!");
   }
 }
 
 void setup() {
-  Serial.begin(115200);
-  while (!Serial);
+  // Serial.begin(115200);
+  // while (!Serial);
 
-  Serial.println("Starting display...");
+  // Serial.println("Starting display...");
   display_setup();
 
-  Serial.println("Starting radio...");
+  // Serial.println("Starting radio...");
   radioInit();
 
-  Serial.println("Starting IMU...");
+  // Serial.println("Starting IMU...");
   imuInit();
 
-  Serial.println("Starting GPS...");
+  // Serial.println("Starting GPS...");
   gpsInit();
 
-  Serial.println("Starting sensors...");
+  // Serial.println("Starting sensors...");
   sensorsInit();
 
-  Serial.println("Setup complete.");
+  // Serial.println("Setup complete.");
 
 }
 
