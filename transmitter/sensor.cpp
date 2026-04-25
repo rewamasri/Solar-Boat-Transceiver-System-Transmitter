@@ -13,10 +13,10 @@ void  sensorsInit(){
     // Serial.println("INA219 ready");
 
     if (!lightMeter.begin(BH1750::CONTINUOUS_HIGH_RES_MODE)) {
-        Serial.println("ERROR: BH1750 not found");
+        // Serial.println("ERROR: BH1750 not found");
         while(1);
     }
-    Serial.println("BH1750 ready");
+    // Serial.println("BH1750 ready");
 }
 
 void sensorsUpdate(uint16_t &voltage, uint16_t &current, uint16_t &lux){

@@ -22,8 +22,8 @@ Arduino_GigaDisplayTouch Touch;
 static void msg_btn_event_cb(lv_event_t * e) {
   const char * msg = (const char *)lv_event_get_user_data(e);
 
-  Serial.print("Button pressed: ");
-  Serial.println(msg);
+  // Serial.print("Button pressed: ");
+  // Serial.println(msg);
 
   if(strcmp(msg,"CALLING A TOW")==0) sendMessage(1);
   if(strcmp(msg,"STEERING PROBLEMS")==0) sendMessage(2);
@@ -121,7 +121,7 @@ static void setupUI() {
 void display_setup() {
   delay(3000);
 
-  Serial.begin(9600);
+  // Serial.begin(9600);
   
   Display.begin();
   Touch.begin();
